@@ -1,0 +1,8 @@
+target
+.mvn
+*.log
+.git
+Dockerfile
+.idea
+.vscode
+*.jar

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "hospital-chart.fullname" . }}-backend
+  labels:
+    app: {{ include "hospital-chart.name" . }}
+    component: backend
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "hospital-chart.name" . }}
+      component: backend
+  template:
+    metadata:
+      labels:
+        app: {{ include "hospital-chart.name" . }}
+        component: backend
+    spec:
+      containers:
+        - name: backend
+          image: "{{ .Values.image.backend.repository }}:{{ .Values.image.backend.tag }}"
+          imagePullPolicy: {{ .Values.image.backend.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.backend.port }}
+              hostPort: {{ .Values.service.backend.port }}
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: 'jdbc:mysql://{{ include "hospital-chart.fullname" . }}-mysql:{{ .Values.service.mysql.port }}/{{ .Values.mysql.database }}'
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "{{ .Values.mysql.user }}"
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: "{{ .Values.mysql.password }}"

@@ -1,0 +1,53 @@
+# Default values for hospital-chart.
+# These are sensible defaults; update image names/tags, ingress host and storage to match your environment.
+
+replicaCount: 1
+
+image:
+  backend:
+    repository: santhosh6384/endsem_backend
+    tag: "v1"
+    pullPolicy: IfNotPresent
+  frontend:
+    repository: santhosh6384/endsem_frontend
+    tag: "v1"
+    pullPolicy: IfNotPresent
+  mysql:
+    repository: mysql
+    tag: "8.0"
+    pullPolicy: IfNotPresent
+
+service:
+  backend:
+    type: ClusterIP
+    port: 8081
+  frontend:
+    type: NodePort
+    port: 80
+  mysql:
+    type: ClusterIP
+    port: 3306
+
+mysql:
+  rootPassword: "6384"
+  user: hospital
+  password: "6384"
+  database: hospital
+  persistence:
+    enabled: true
+    storageClass: ""
+    accessMode: ReadWriteOnce
+    size: 1Gi
+
+ingress:
+  enabled: false
+  hostname: chart-example.local
+  annotations: {}
+
+resources: {}
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80

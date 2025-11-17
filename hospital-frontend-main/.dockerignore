@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.vscode
+.idea
+.git
+npm-debug.log
+yarn-error.log
+Dockerfile
